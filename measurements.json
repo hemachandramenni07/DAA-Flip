@@ -1,0 +1,514 @@
+[
+  {
+    "board": "Greedy trap",
+    "solver": "greedy",
+    "status": "stuck",
+    "moves": "1",
+    "clicks": 1,
+    "stats": {
+      "candidates": 18
+    },
+    "median_ms": 0.0282
+  },
+  {
+    "board": "Greedy trap",
+    "solver": "backtrack",
+    "status": "solved",
+    "moves": "2 4",
+    "clicks": 2,
+    "stats": {
+      "nodes": 31,
+      "expanded": 16,
+      "depth": 9,
+      "backtracks": 26,
+      "unreachable": 14
+    },
+    "median_ms": 0.0811
+  },
+  {
+    "board": "Greedy trap",
+    "solver": "bounded",
+    "status": "proven optimal",
+    "moves": "2 4",
+    "clicks": 2,
+    "stats": {
+      "nodes": 33,
+      "expanded": 16,
+      "depth": 9,
+      "backtracks": 32,
+      "unreachable": 14,
+      "prunes": 2,
+      "incumbent": 2
+    },
+    "median_ms": 0.0956
+  },
+  {
+    "board": "Greedy trap",
+    "solver": "divide",
+    "status": "proven optimal",
+    "moves": "2 4",
+    "clicks": 2,
+    "stats": {
+      "half nodes": 94,
+      "half cuts": 0,
+      "lookups": 16,
+      "matches": 1,
+      "sorted rows": 32,
+      "incumbent": 2
+    },
+    "median_ms": 0.1389
+  },
+  {
+    "board": "Greedy trap",
+    "solver": "dynamic",
+    "status": "proven optimal",
+    "moves": "2 4",
+    "clicks": 2,
+    "stats": {
+      "entries": 1023,
+      "peak": 512,
+      "transitions": 1022,
+      "discarded": 0
+    },
+    "median_ms": 0.2685
+  },
+  {
+    "board": "Greedy trap",
+    "solver": "exhaustive",
+    "status": "proven optimal",
+    "moves": "2 4",
+    "clicks": 2,
+    "stats": {
+      "nodes": 1023,
+      "expanded": 511,
+      "depth": 9,
+      "backtracks": 1022,
+      "incumbent": 2
+    },
+    "median_ms": 3.1515
+  },
+  {
+    "board": "Centre click",
+    "solver": "greedy",
+    "status": "solved",
+    "moves": "5",
+    "clicks": 1,
+    "stats": {
+      "candidates": 9
+    },
+    "median_ms": 0.0097
+  },
+  {
+    "board": "Centre click",
+    "solver": "backtrack",
+    "status": "solved",
+    "moves": "5",
+    "clicks": 1,
+    "stats": {
+      "nodes": 7,
+      "expanded": 5,
+      "depth": 5,
+      "backtracks": 1,
+      "unreachable": 1
+    },
+    "median_ms": 0.0173
+  },
+  {
+    "board": "Centre click",
+    "solver": "bounded",
+    "status": "proven optimal",
+    "moves": "5",
+    "clicks": 1,
+    "stats": {
+      "nodes": 11,
+      "expanded": 5,
+      "depth": 5,
+      "backtracks": 10,
+      "unreachable": 1,
+      "prunes": 4,
+      "incumbent": 1
+    },
+    "median_ms": 0.0368
+  },
+  {
+    "board": "Centre click",
+    "solver": "divide",
+    "status": "proven optimal",
+    "moves": "5",
+    "clicks": 1,
+    "stats": {
+      "half nodes": 94,
+      "half cuts": 0,
+      "lookups": 16,
+      "matches": 1,
+      "sorted rows": 32,
+      "incumbent": 1
+    },
+    "median_ms": 0.1685
+  },
+  {
+    "board": "Centre click",
+    "solver": "dynamic",
+    "status": "proven optimal",
+    "moves": "5",
+    "clicks": 1,
+    "stats": {
+      "entries": 1023,
+      "peak": 512,
+      "transitions": 1022,
+      "discarded": 0
+    },
+    "median_ms": 0.3212
+  },
+  {
+    "board": "Centre click",
+    "solver": "exhaustive",
+    "status": "proven optimal",
+    "moves": "5",
+    "clicks": 1,
+    "stats": {
+      "nodes": 1023,
+      "expanded": 511,
+      "depth": 9,
+      "backtracks": 1022,
+      "incumbent": 1
+    },
+    "median_ms": 2.4713
+  },
+  {
+    "board": "All light",
+    "solver": "greedy",
+    "status": "solved",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "candidates": 0
+    },
+    "median_ms": 0.0004
+  },
+  {
+    "board": "All light",
+    "solver": "backtrack",
+    "status": "solved",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "nodes": 1,
+      "expanded": 0,
+      "depth": 0,
+      "backtracks": 0,
+      "unreachable": 0
+    },
+    "median_ms": 0.0046
+  },
+  {
+    "board": "All light",
+    "solver": "bounded",
+    "status": "proven optimal",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "nodes": 1,
+      "expanded": 0,
+      "depth": 0,
+      "backtracks": 0,
+      "unreachable": 0,
+      "prunes": 0,
+      "incumbent": 0
+    },
+    "median_ms": 0.0051
+  },
+  {
+    "board": "All light",
+    "solver": "divide",
+    "status": "proven optimal",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "half nodes": 94,
+      "half cuts": 0,
+      "lookups": 16,
+      "matches": 1,
+      "sorted rows": 32,
+      "incumbent": 0
+    },
+    "median_ms": 0.1362
+  },
+  {
+    "board": "All light",
+    "solver": "dynamic",
+    "status": "proven optimal",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "entries": 1023,
+      "peak": 512,
+      "transitions": 1022,
+      "discarded": 0
+    },
+    "median_ms": 0.2667
+  },
+  {
+    "board": "All light",
+    "solver": "exhaustive",
+    "status": "proven optimal",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "nodes": 1023,
+      "expanded": 511,
+      "depth": 9,
+      "backtracks": 1022,
+      "incumbent": 0
+    },
+    "median_ms": 2.6948
+  },
+  {
+    "board": "Many solutions",
+    "solver": "greedy",
+    "status": "solved",
+    "moves": "1 13",
+    "clicks": 2,
+    "stats": {
+      "candidates": 32
+    },
+    "median_ms": 0.0201
+  },
+  {
+    "board": "Many solutions",
+    "solver": "backtrack",
+    "status": "solved",
+    "moves": "5 6 9 11 13 14 15 16",
+    "clicks": 8,
+    "stats": {
+      "nodes": 25,
+      "expanded": 16,
+      "depth": 16,
+      "backtracks": 8,
+      "unreachable": 8
+    },
+    "median_ms": 0.0466
+  },
+  {
+    "board": "Many solutions",
+    "solver": "bounded",
+    "status": "proven optimal",
+    "moves": "1 13",
+    "clicks": 2,
+    "stats": {
+      "nodes": 147,
+      "expanded": 73,
+      "depth": 16,
+      "backtracks": 146,
+      "unreachable": 46,
+      "prunes": 25,
+      "incumbent": 2
+    },
+    "median_ms": 0.3663
+  },
+  {
+    "board": "Many solutions",
+    "solver": "divide",
+    "status": "proven optimal",
+    "moves": "1 13",
+    "clicks": 2,
+    "stats": {
+      "half nodes": 1022,
+      "half cuts": 0,
+      "lookups": 256,
+      "matches": 16,
+      "sorted rows": 256,
+      "incumbent": 2
+    },
+    "median_ms": 1.7871
+  },
+  {
+    "board": "Many solutions",
+    "solver": "dynamic",
+    "status": "proven optimal",
+    "moves": "1 13",
+    "clicks": 2,
+    "stats": {
+      "entries": 24575,
+      "peak": 4096,
+      "transitions": 40958,
+      "discarded": 0
+    },
+    "median_ms": 11.2852
+  },
+  {
+    "board": "Many solutions",
+    "solver": "exhaustive",
+    "status": "proven optimal",
+    "moves": "1 13",
+    "clicks": 2,
+    "stats": {
+      "nodes": 131071,
+      "expanded": 65535,
+      "depth": 16,
+      "backtracks": 131070,
+      "incumbent": 2
+    },
+    "median_ms": 359.1736
+  },
+  {
+    "board": "Unreachable",
+    "solver": "greedy",
+    "status": "stuck",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "candidates": 16
+    },
+    "median_ms": 0.0177
+  },
+  {
+    "board": "Unreachable",
+    "solver": "backtrack",
+    "status": "exhausted without solution",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "nodes": 383,
+      "expanded": 191,
+      "depth": 15,
+      "backtracks": 382,
+      "unreachable": 192
+    },
+    "median_ms": 1.4619
+  },
+  {
+    "board": "Unreachable",
+    "solver": "bounded",
+    "status": "exhausted without solution",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "nodes": 383,
+      "expanded": 191,
+      "depth": 15,
+      "backtracks": 382,
+      "unreachable": 192,
+      "prunes": 0,
+      "incumbent": null
+    },
+    "median_ms": 1.5133
+  },
+  {
+    "board": "Unreachable",
+    "solver": "divide",
+    "status": "exhausted without solution",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "half nodes": 1022,
+      "half cuts": 0,
+      "lookups": 256,
+      "matches": 0,
+      "sorted rows": 256
+    },
+    "median_ms": 2.4109
+  },
+  {
+    "board": "Unreachable",
+    "solver": "dynamic",
+    "status": "exhausted without solution",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "entries": 24575,
+      "peak": 4096,
+      "transitions": 40958,
+      "discarded": 0
+    },
+    "median_ms": 15.5652
+  },
+  {
+    "board": "Unreachable",
+    "solver": "exhaustive",
+    "status": "exhausted without solution",
+    "moves": "none",
+    "clicks": 0,
+    "stats": {
+      "nodes": 131071,
+      "expanded": 65535,
+      "depth": 16,
+      "backtracks": 131070,
+      "incumbent": null
+    },
+    "median_ms": 560.0927
+  },
+  {
+    "board": "6x6 seed 42",
+    "solver": "greedy",
+    "status": "stuck",
+    "moves": "23 15 31 12",
+    "clicks": 4,
+    "stats": {
+      "candidates": 180
+    },
+    "median_ms": 0.216
+  },
+  {
+    "board": "6x6 seed 42",
+    "solver": "backtrack",
+    "status": "solved",
+    "moves": "1 2 3 6 7 8 9 10 11 13 15 16 18 25 27 29 33 36",
+    "clicks": 18,
+    "stats": {
+      "nodes": 3227,
+      "expanded": 1622,
+      "depth": 36,
+      "backtracks": 3190,
+      "unreachable": 1604
+    },
+    "median_ms": 21.0318
+  },
+  {
+    "board": "6x6 seed 42",
+    "solver": "bounded",
+    "status": "proven optimal",
+    "moves": "1 2 3 6 7 8 9 10 11 13 15 16 18 25 27 29 33 36",
+    "clicks": 18,
+    "stats": {
+      "nodes": 3489,
+      "expanded": 1744,
+      "depth": 36,
+      "backtracks": 3488,
+      "unreachable": 1729,
+      "prunes": 15,
+      "incumbent": 18
+    },
+    "median_ms": 21.4672
+  },
+  {
+    "board": "6x6 seed 42",
+    "solver": "divide",
+    "status": "proven optimal",
+    "moves": "1 2 3 6 7 8 9 10 11 13 15 16 18 25 27 29 33 36",
+    "clicks": 18,
+    "stats": {
+      "half nodes": 3326,
+      "half cuts": 1536,
+      "lookups": 64,
+      "matches": 1,
+      "sorted rows": 64,
+      "incumbent": 18
+    },
+    "median_ms": 4.502
+  },
+  {
+    "board": "6x6 seed 42",
+    "solver": "dynamic",
+    "status": "proven optimal",
+    "moves": "1 2 3 6 7 8 9 10 11 13 15 16 18 25 27 29 33 36",
+    "clicks": 18,
+    "stats": {
+      "entries": 1788,
+      "peak": 64,
+      "transitions": 3574,
+      "discarded": 1787
+    },
+    "median_ms": 3.7085
+  }
+]
