@@ -1,33 +1,93 @@
-# Flip Lab
-**DAA case study • Amrita Vishwa Vidyapeetham, Coimbatore • B.Tech CSE**
+# Flip Lab · Glow Reef
 
-Can a move that lights more cells get you stuck? Open the default puzzle, choose **Move +1** and read the next gain table. Then **Reset** and click **2**, **4**. The exact solvers explain why those two moves suffice.
+Design and Analysis of Algorithms lab, Amrita Vishwa Vidyapeetham, Coimbatore.
 
-## Run offline on Windows 11
+From this folder run `py main.py`, or double-click **Start Flip Lab.bat**. Python 3.11+ is sufficient for the game. Run all module commands from this same folder.
 
-1. Extract the complete ZIP. Open the DAA-Flip folder containing main.py. Use Windows Python 3.11 or newer with Tcl/Tk installed.
-2. Run `py -m tkinter` to check the GUI, then close its test window.
-3. Double-click **Start Flip Lab.bat** or run `py main.py` (also `python main.py`). No pip install, server, network, sign-in or data store is needed to play.
-4. Run `py -m unittest -v` from the same directory. The UI tests briefly open real windows. Leave those test windows alone. See VERIFICATION.md for coverage.
+| Folder | What to open |
+| --- | --- |
+| [core_algorithms](core_algorithms/README.md) | Grid masks, all five solvers, sorting, the measurement baseline and What If calculations |
+| [gameplay](gameplay/) | `controller.py` receives actions and selects plans. `match.py` manages independent boards and turns. |
+| [interface](interface/) | `index.html`, `game.js` and `style.css` run the board, graph and replay. `whatif.js` and `whatif.css` handle predictions and time travel. |
+| [tests](tests/) | Seven test modules, including independent shortest-path checks and game regression tests |
+| [benchmarks](benchmarks/) | Demo measurements and a separate comparison with a common minimum-press objective |
+| [review_materials](review_materials/) | Team guide and the script that builds it |
+| [docs](docs/CONTRIBUTING.md) | Four-member file map, assessment milestones and test record |
 
-| Proposed reviewer | Roll number | Scope |
-|---|---|---|
-| Sri Varshini S | CB.SC.U4CSE25057 | Grid, masks, history, generation, half enumeration |
-| M.Yasaswini | CB.SC.U4CSE25031 | Greedy, tie rules, merge sort, ordering tests |
-| M.Hemachandra | CB.SC.U4CSE25032 | Exact tree search, combination, comparison |
-| P.Oviyaa | CB.SC.U4CSE25043 | Tkinter, controller, trace, graph, DP |
+**For the review** choose Greedy trap. Compare Greedy with Branch and Bound. In Replay open Decision log to inspect nodes 29–33. The right-hand state-space tree previews legal moves. Replay follows the solver’s actual skip and press choices.
 
-This is a generated project for team review. Ownership is proposed. See CONTRIBUTING.md for genuine follow-up work and MILESTONES.md for the two separate assessment schemes.
+### Commands
 
-## How to play
+```text
+py -m unittest -v
+py -m benchmarks.review_benchmark
+py -m benchmarks.measure
+py -m review_materials.make_guide
+```
 
-Light every cell. Each click changes the chosen cell and all existing neighbours directly above, below, left and right. Diagonals stay unchanged. Gold means light (1), navy means dark (0). Hover or use the arrow keys to preview the mint outline. Press Enter or Space on the focused board. Cell numbers run from 1 across the top row and continue left to right.
+The last command needs ReportLab. The two benchmark commands replace their own data files. Use a working copy if you want to preserve the measured run used in the presentation. The benchmark uses the same objective for all methods, including a minimum-search variant of backtracking. The game’s Backtracking menu choice still returns the first answer.
 
-- **Explore** allows arbitrary moves. Undo removes a counted move, redo restores it and a new branch clears redo. Hint, Event +1 and Play trace cost zero. Move +1 and Play execute real clicks. An edit or real click triggers a fresh plan, so the remaining route can change. Pause and resume with the same playback control. Speed applies to either timer. Cancel ends pending work or playback. Reset solves again from the original board and zeros scores.
-- **Human vs CPU** is our classroom variation. You go first each round on independent copies. Choose CPU step after your click or enable Play for automatic replies. When one player finishes the other may keep going. A stalled CPU forfeits once you finish. Compare completed move counts, with equal counts a tie. No hint or history buttons in matches. The plan stays visible for instruction. Reset, switching mode or changing the match solver restarts scores. In Explore a solver change preserves your position.
-- **Board controls** offer five named examples, square sizes 3 through 6, a reproducible integer seed and a row editor. New puzzle increments the seed. Load seed recreates it. Generation applies N legal random clicks from the goal and one extra if still solved. Only the resulting state goes to search. Edit board accepts slash-separated rows, including impossible configurations. Use the same size and 1/0 convention when transcribing a Crosses example. Arbitrary custom move shapes are unsupported.
-- **Analysis** shows computation time, plan or improving prefix, statistics and the preview. L and D are light and dark counts. XOR records the last actual board change. The CPU plan refers to the start of the match. A solved plan still needs to be played. Stuck means local failure. Exhausted without solution is an exact impossibility result. Cancelled drops pending work. Proven optimal means a solution and a minimum proof.
-- **Search tree** shows up to 600 chronological events plus the retained solution nodes. Scroll both ways. Read p as parent ID (0 for root), d as decision depth, lb as lower bound and inf as no incumbent. Markers >, * and ! show the preview path, retained solution and rejected nodes. Search events are separate from scored moves. **Graphs** shows the human cell graph and a reversible edge from the current state for the highlighted cell. On larger grids the two states occupy separate lines.
+An offline Flip puzzle with an interactive state-space tree for the Design and Analysis of Algorithms lab. The puzzle uses the cross-shaped move described in [Simon Tatham's Flip rules](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/flip.html). The art, controls, classroom comparisons and four game modes are original to this version.
+
+## Run
+
+From the extracted source directory with Python 3.11 or newer, run `py main.py` or `python main.py`. There are no additional packages to install for play. The window runs in Microsoft Edge on Windows or your default modern browser if Edge is unavailable. Assets, fonts, game state and solver runs are local. Each launch binds an ephemeral port on 127.0.0.1 with a fresh URL. The local server exits after roughly 150 seconds without a heartbeat. Reopen the launcher after a long suspension. No account, remote service or external CDN is required.
+
+For local development run `py main.py --serve` and open the printed address. Ctrl+C stops that server. To check the logic run `py -m unittest -v` from this directory.
+
+## Play and present
+
+Aqua means light. Press a tile to flip it and orthogonally adjacent tiles. Try to light every tile with as few clicks as possible. Use the arrow keys to focus a tile and Space or Enter to flip it.
+
+- **Solo play** recalculates a plan at each move. Undo and redo are available. Hints and tree previews have no effect on your score.
+- **VS CPU** runs independent boards with the same starting position. The human begins each round. Toggle Auto off for manual CPU replies. Once one player finishes, the other may continue. If the CPU stalls, the human wins by finishing. Equal completed scores tie.
+- **Watch CPU** replays a fixed plan on the large board. Starting from Greedy selects Dynamic Programming to avoid an immediate stall. Choose Greedy explicitly in this mode to demonstrate its stopping rule. Reset and solver changes restart playback. Use Pause and Step to pace the demonstration.
+- **What If?** opens The Butterfly Effect above a blurred copy of the game. Play a prediction challenge on the current board, return to a position before a live move, or select the Greedy trap practice puzzle. Close with Esc or the cross to go back. Automatic play resumes if it was running.
+- **Class demo** computes results for two small examples independently of your match. Load a solver to start that example in Solo play.
+- **State-space tree** shows up to three legal successor states at a time. Page through all tiles or drill down to follow a hypothetical sequence. Use the top arrows or click the move number for past states. The chosen route is shown in mint. Several paths can reach the same state.
+- **Replay** walks through the selected solver's actual recorded events. Tree search includes the solution path and a chronological log. Up to 600 events are kept, plus the solution path. Stats shows the time, storage bounds, plan, counters and last XOR transition. Graph shows the player's cell adjacency graph.
+- **Grid and Type** support 3 to 6 rows. Random picks a fresh seed. New puzzle increments it. Use Seed & editor for deterministic generation or custom slash-separated rows such as `100/011/011`.
+
+## What If? classroom walkthrough
+
+1. Open **What If?** and choose **Practice · Greedy trap** in Puzzle. Ask the class which tile starts a shortest route. Press **3**.
+2. Pause or choose **First press**. All three branches start from the same board. Your tile 3 and Greedy’s tile 1 both add a light, while tile 2 adds none.
+3. Use the slider or Replay. Greedy stalls after one press. Tile 3 needs three more moves even with a shortest finish. Dynamic Programming (DP) solves in two total presses, 2 then 4.
+4. **Try another** discards a preview. **Continue** records only your first tile on the practice copy. Use **Back** or **Time travel** to revisit the root, play 2 then 4, and compare the scores. Earlier branches stay selectable. Your live board, history and CPU plan are untouched.
+5. The Butterfly score is the percentage of accepted choices that start a shortest route. Different equally good choices earn the same credit. The mistake meter adds the excess moves along that path. Rewinding restores both values. Practice history lives in memory and resets on reload or when opening a different live position.
+
+The table separates the first press from the full route. For a board `s` and chosen successor `t`, the extra cost is `1 + d(t) - d(s)`, where `d` is the exact minimum from DP. Your route uses DP after your first pick. Greedy keeps using its own rule. A red branch means Greedy stalled, even if DP could still finish. Orange denotes a longer solution and green a shortest solution. An unreachable custom board has no minimum, so it receives no score.
+
+`core_algorithms/whatif.py` calls DP at most three times per prediction and runs Greedy once. It reuses common first picks. `interface/whatif.js` stores practice paths separately and `interface/whatif.css` styles the focused comparison. The original move graph, solver selector and decision log remain available outside the overlay.
+
+## Implementation
+
+The original Python solver modules remain the source of decisions. `core_algorithms/model.py` stores bit masks and history, `gameplay/match.py` controls turns, and `core_algorithms/records.py` verifies solutions by replay. `core_algorithms/strategies.py` registers the five solver choices. `gameplay/controller.py` manages the session, classroom examples and local window. The files under `interface/` implement the interface. Client previews use BigInt for XOR to preserve all 36 tile positions.
+
+| Approach | Modules | Result |
+| --- | --- | --- |
+| Greedy | greedy.py | Biggest strictly positive gain with the first tie winning. Can stall. |
+| Backtracking | search.py | First feasible set of presses, with suffix pruning. |
+| Branch and Bound | search.py | Minimum presses using the lower bound of one click per five remaining dark tiles, rounded up. |
+| Divide and Conquer | halves.py, sorting.py, combine.py | Minimum-cost complementary XOR effects matched by merge sort and binary search. |
+| Dynamic Programming | dynamic.py | Cheapest witness per effect in two rolling layers. |
+
+The 25 automated tests cover solver correctness and game logic. Visual controls are checked separately in the running app. For a Windows rebuild, install PyInstaller and run `py -m PyInstaller --onefile --windowed --name "Flip Lab - Glow Reef" --icon interface/reef.ico --add-data "interface;interface" main.py` from this directory.
+
+Nunito and Lilita One are bundled under their respective SIL Open Font Licenses in the web directory.
+
+## Team responsibilities
+
+| Member | Assigned work |
+| --- | --- |
+| Sri Varshini S | Board model, masks, history, half enumeration and independent checks |
+| M.Yasaswini | Greedy gain rules, stable merge sort, tests and documentation |
+| M.Hemachandra | Shared results, exact search, combination and measurements |
+| P.Oviyaa | Match controller, Glow Reef web interface, Watch CPU, What If, dynamic programming and guide |
+
+See [contribution details](docs/CONTRIBUTING.md), [review map](docs/MILESTONES.md) and [test record](docs/VERIFICATION.md). Roles describe assignments. Use the [repository history](https://github.com/hemachandramenni07/DAA-Flip/commits/main/) to verify individual contributions.
+
+On Windows you can also run **Start Flip Lab.bat**. Keep the entire `interface/` folder beside `main.py`. To refresh the measurements, run `py -m benchmarks.measure`. To rebuild the optional course handbook, install ReportLab and run `py -m review_materials.make_guide`.
 
 ## Mapping and derivation
 
@@ -41,7 +101,7 @@ On the trap, s = 100/011/011 and g = 111/111/111. The target 011/100/100 equals 
 
 ## Algorithm guarantees and costs
 
-Use constant-cost integer masks for these sizes. For unbounded N, account for the machine words per integer in XOR, bit count, storage and comparison. Grid construction costs O(N) time and words because degree is at most four. Each Board stores O(H) history entries for H clicks. Results take O(N) for moves and the retained path, plus the trace. Worker timing includes search, trace creation and solution replay. It excludes UI rendering, queue wait and playback.
+Use constant-cost integer masks for these sizes. For unbounded N, account for the machine words per integer in XOR, bit count, storage and comparison. Grid construction costs O(N) time and words because degree is at most four. Each Board stores O(H) history entries for H clicks. Results take O(N) for moves and the retained path, plus the trace. Solver timing includes search, trace creation and solution replay. It excludes UI rendering, local transport and playback.
 
 | Method | Core time bound | Auxiliary space before trace |
 |---|---|---|
@@ -58,7 +118,7 @@ Use constant-cost integer masks for these sizes. For unbounded N, account for th
 
 **DP** stores (minimum cost, press bits) for each reachable XOR effect d. D_0(0)=0 and other entries start infinite. With one-based masks, D_i(d)=min(D_(i-1)(d),1+D_(i-1)(d XOR m_i)). Each subset either skips or presses the new cell. More expensive prefixes with equal effect have identical future options and can be discarded. Two rolling dictionaries save all earlier layers' storage. For R_i retained effects, two expected constant-time updates per previous entry give O(N 2^N) as a loose bound, O(2^N + N) peak space. Decode the target witness in O(N). On 5 and 6 we discard effects whose outstanding target bits fall outside the remaining union. This cannot discard a solution. Entries counts insertions across layers including the initial zero, while peak counts a single layer.
 
-**Instrumentation** keeps K <= 600 events plus O(N) path records. Tree events use O(K) words for fixed-size fields plus messages. Formatting indices adds digits. Greedy can store N gains per event, O(KN) displayed values. Divide and Conquer includes O(N) formatting per lookup in its bound. Rendering a tree adds O((K+N)N) characters for boards and indentation. The exhaustive routine is for small-board testing only.
+**Instrumentation** keeps K <= 600 events plus O(N) path records. Tree events use O(K) words for fixed-size fields plus messages. Formatting indices adds digits. Greedy can store N gains per event, O(KN) displayed values. Divide and Conquer includes O(N) formatting per lookup in its bound. The tree renders the selected position and up to three successor boards at a time. The exhaustive routine is for small-board testing only.
 
 ## Recorded examples
 
@@ -71,16 +131,4 @@ Use constant-cost integer masks for these sizes. For unbounded N, account for th
 | 0111/1111/1111/1111 | Exact methods prove unreachable. Greedy stalls immediately |
 | 6 x 6, seed 42 | Greedy stalls after 4. All three minimizers return 18. DP peaks at 64 effects |
 
-Run `py measure.py` to replace measurements.json with five-run medians. Machine-specific timings vary. The same board, search policy and node definition matter more than tiny timing differences.
-
-## Files and troubleshooting
-
-- model.py owns geometry and history. match.py owns turns. main.py and visuals.py own Tk and Canvas. strategies.py connects the five choices to records.py.
-- greedy.py and search.py implement Review 1. halves.py, sorting.py and combine.py implement Review 2. dynamic.py implements Review 3. test_*.py includes independent oracles.
-- The team guide can be rebuilt from this folder using `py -m pip install reportlab` then `py make_guide.py` with the same interpreter. Only this optional document build uses ReportLab.
-- If py is missing, try python. For a missing _tkinter module, modify the Python installation to include Tcl/Tk. Extract all files together before launching. Maximize at high display scaling. Scroll the tree horizontally for deep paths. A projection area of at least 1000 by 645 logical pixels plus window chrome is recommended.
-- The tree preview can be truncated. Counts still cover the full run. Scores are local and disappear when the app closes. The reference game has other shapes and controls that are outside this adaptation.
-
-## References
-
-[Simon Tatham's Flip rules](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/flip.html) and [playable reference](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/flip.html) informed the Crosses mechanic. [TechLearnr4S / SLITHERLINK](https://github.com/TechLearnr4S/SLITHERLINK) inspired separation of model, CPU demonstrations and documentation. Flip Lab uses original code, teaching diagrams and a two-player adaptation. No external source or art is bundled.
+Run `py -m benchmarks.measure` to replace measurements.json with five-run medians. Machine-specific timings vary. The same board, search policy and node definition matter more than tiny timing differences.

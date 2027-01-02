@@ -1,0 +1,1 @@
+"""Repeatable solver timings."""

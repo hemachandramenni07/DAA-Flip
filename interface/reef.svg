@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 970" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sun" x2="0.2" y2="1"><stop stop-color="#9afff7" stop-opacity=".45"/><stop offset="1" stop-color="#6eecfc" stop-opacity="0"/></linearGradient>
+ <linearGradient id="weed" x2=".1" y2="1"><stop stop-color="#2fa8b8"/><stop offset=".6" stop-color="#17518d"/><stop offset="1" stop-color="#0f235a"/></linearGradient>
+ <linearGradient id="branch" x2=".25" y2="1"><stop stop-color="#d08aff"/><stop offset=".6" stop-color="#7558c4"/><stop offset="1" stop-color="#314397"/></linearGradient>
+ <path id="fish" d="M0 10Q25-11 48 8l14-8q-5 10 0 20l-14-8Q24 31 0 10Z"/>
+ <path id="blade" d="M0 0C-16-56 20-81 4-164Q45-104 20-48L12 0Z"/>
+ <g id="plant" fill="url(#weed)"><use href="#blade" transform="rotate(14)"/><use href="#blade" transform="scale(-1.2 1.4) rotate(10)"/><use href="#blade" transform="rotate(47) scale(.85 .9)"/><use href="#blade" transform="scale(-.7 .8) rotate(30)"/></g>
+ <g id="coral" fill="none" stroke="url(#branch)" stroke-linecap="round" stroke-width="14">
+ <path d="M0 0q-8-43 4-81t-1-93M1-57q-63-15-48-85M-42-104q-48-16-43-45M10-105q64-27 37-91M54-146q27-4 34-25M-3-139q-23 3-21-33"/>
+ </g>
+ <g id="anemone" fill="#66d9da"><ellipse rx="3" ry="9"/><ellipse rx="3" ry="9" transform="rotate(60)"/><ellipse rx="3" ry="9" transform="rotate(120)"/></g>
+</defs>
+<g fill="url(#sun)" opacity=".36">
+<path d="M200 0h110L0 637V337ZM372 0h39L90 600h-90ZM505 0h140L183 880H0Z"/>
+<path d="M771 0h48L619 720H473ZM905 0h226L855 620H616ZM1240 0h46l-63 600h-152Z"/>
+</g>
+<g fill="none" stroke="#96f7fc" stroke-opacity=".1" stroke-width="11">
+<path d="M-10 92q120-55 265-19t305-8 275 1 319 4 296-1 215-4"/>
+<path d="M-10 116q157-32 246-15m57 0q89 19 234-15m420 0q50 27 156 20"/>
+</g>
+<g fill="#6ad6e8" opacity=".23"><use href="#fish" transform="translate(26 220) scale(.7)"/><use href="#fish" transform="translate(63 192) scale(.56)"/><use href="#fish" transform="translate(4 180) scale(.43)"/><use href="#fish" transform="translate(603 138) scale(-.59 .59)"/><use href="#fish" transform="translate(559 161) scale(-.32 .32)"/><use href="#fish" transform="translate(1558 184) scale(-.51 .51)"/></g>
+<path fill="#162f66" d="M0 635q175-69 410 97t499 57q87-26 230-26t461-169v376H0Z"/>
+<g opacity=".62"><use href="#plant" transform="translate(132 789) scale(1.3 1.5)"/><use href="#plant" transform="translate(41 705) scale(1.1 1.85)"/><use href="#plant" transform="translate(538 827) scale(.88 1.6)"/><use href="#plant" transform="translate(1573 726) scale(-1.3 2.4)"/></g>
+<g opacity=".78"><use href="#coral" transform="translate(26 781) scale(.86 1.03)"/><use href="#coral" transform="translate(530 832) scale(.78 .62) rotate(14)"/><use href="#coral" transform="translate(1581 779) scale(-.87 1.14)"/></g>
+<path fill="#0f2152" d="M0 724q84-50 221 31t286 38 381 41 386-9 326-144v289H0Z"/>
+<g><use href="#plant" transform="translate(69 888) rotate(-12)"/><use href="#plant" transform="translate(298 941) scale(.7)"/><use href="#plant" transform="translate(1486 900) rotate(18)"/><use href="#coral" transform="translate(1523 953) scale(.74 .6)"/></g>
+<path fill="#0b173f" d="M0 837q83-43 212 36t327 24q139-37 275-17t330 23 456-87v154H0Z"/>
+<use href="#anemone" x="47" y="752"/><use href="#anemone" x="1471" y="903"/>
+</svg>

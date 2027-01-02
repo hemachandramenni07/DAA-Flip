@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flip Lab • Glow Reef | What If</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="whatif.css" />
+    <link rel="icon" href="spark.svg" />
+    <script defer src="game.js"></script>
+    <script defer src="whatif.js"></script>
+  </head>
+  <body>
+    <div id="sea" aria-hidden="true"></div>
+    <header>
+      <div class="nav">
+        <div class="brand"><span data-i="wave"></span>Flip <b>Lab</b></div>
+        <div class="modes">
+          <button id="solo"><i data-i="game"></i>Solo play</button
+          ><button id="versus"><i data-i="bot"></i>VS CPU</button
+          ><button id="watch"><i data-i="watch"></i>Watch CPU</button
+          ><button id="whatif" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C6 1 0 2 2 10q1 4 6 4c-8 6 1 10 4 1 3 9 12 5 4-1q5 0 6-4c2-8-4-9-10 2ZM12 12l-2-8m2 8 2-8"/></svg>What If?</button>
+        </div>
+        <div class="tools">
+          <button id="sound" aria-label="Toggle sound" title="Toggle sound"></button
+          ><button id="full" title="Full screen" aria-label="Full screen"><i data-i="full"></i></button
+          ><button id="help"><i data-i="help"></i><span>How to play</span></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="arena">
+        <section class="playfield" aria-label="Game">
+          <div class="hero">
+            <img src="spark.svg" alt="" />
+            <div>
+              <h1>Glow Reef</h1>
+              <span id="goal">Light up the whole reef.</span>
+            </div>
+          </div>
+          <div class="case">
+            <div class="score">
+              <span><i data-i="sun"></i><strong id="lit"></strong>lit</span>
+              <div class="meter"><div></div></div>
+              <span><i data-i="hand"></i><strong id="moves"></strong>moves</span>
+            </div>
+            <div id="board" role="group" aria-label="Your board"></div>
+          </div>
+          <div class="boardTools">
+            <button id="undo" title="Undo (Ctrl+Z)"><i data-i="undo"></i>Undo</button
+            ><button id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><i data-i="redo"></i></button
+            ><button id="reset"><i data-i="reset"></i>Reset</button
+            ><button id="hint"><i data-i="bulb"></i>Hint</button>
+          </div>
+        </section>
+        <section class="studio card">
+          <h2>
+            <i data-i="brain"></i>Solver studio<button
+              class="miniButton"
+              id="about"
+              title="Explain the algorithm"
+              aria-label="Explain the algorithm"
+            >
+              <i data-i="info"></i>
+            </button>
+          </h2>
+          <label class="selector"
+            ><span id="methodBadge">R1</span
+            ><select id="method" aria-label="Solver">
+              <option>Greedy</option>
+              <option>Backtracking</option>
+              <option>Branch and Bound</option>
+              <option>Divide and Conquer</option>
+              <option>Dynamic Programming</option></select
+            ><i data-i="down"></i
+          ></label>
+          <div id="studioBody"></div>
+          <div class="actions">
+            <button id="step" class="purple"><i data-i="step"></i>Step</button><button id="play"></button
+            ><select id="pace" aria-label="Move speed" title="Move speed">
+              <option>0.5×</option>
+              <option selected>1×</option>
+              <option>2×</option>
+              <option>5×</option>
+            </select>
+          </div>
+          <div class="tabs">
+            <button id="trace"><i data-i="film"></i>Replay</button
+            ><button id="graph"><i data-i="grid"></i>Graph</button
+            ><button id="details"><i data-i="chart"></i>Stats</button>
+          </div>
+        </section>
+        <section class="card tree">
+          <h2>
+            <i data-i="tree"></i>State-space tree<button
+              class="miniButton"
+              id="treeHelp"
+              title="How to read the tree"
+              aria-label="How to read the tree"
+            >
+              <i data-i="info"></i>
+            </button>
+          </h2>
+          <div class="treeTop">
+            <button id="prev" aria-label="Earlier move"><i data-i="left"></i></button
+            ><button id="turn"></button
+            ><button id="next" aria-label="Later move"><i data-i="right"></i></button>
+          </div>
+          <div id="branches"></div>
+          <div class="treeFoot">
+            <button id="back"><i data-i="undo"></i>Back</button
+            ><button id="live"><i data-i="focus"></i>Live board</button>
+          </div>
+        </section>
+      </div>
+      <div class="toolbar">
+        <div class="field">
+          <label for="type">Type</label>
+          <div class="drop">
+            <select id="type" aria-label="Type"></select
+            ><i data-i="down"></i>
+          </div>
+        </div>
+        <div class="field">
+          <label for="size">Grid</label>
+          <div id="sizeBtns" class="sizes">
+            <select id="size" aria-label="Grid size">
+              <option value="3">3 × 3</option>
+              <option value="4">4 × 4</option>
+              <option value="5">5 × 5</option>
+              <option value="6">6 × 6</option></select
+            ><i data-i="down"></i>
+          </div>
+        </div>
+        <button id="custom"><i data-i="tune"></i>Seed &amp; editor</button>
+        <button id="lesson"><i data-i="lesson"></i>Class demo</button>
+        <button id="fresh" class="red"><i data-i="shuffle"></i>New puzzle</button>
+      </div>
+      <section id="rules">
+        <h2><i data-i="game"></i>How to play</h2>
+        <div class="steps">
+          <p>Try to light up all the squares in the grid by flipping combinations of them.</p>
+          <p>
+            Click in a square to flip it and some of its neighbours. The diagram in each square indicates
+            which other squares will flip.
+          </p>
+          <p>Select one of the 'Random' settings from the Type menu for more varied puzzles.</p>
+        </div>
+      </section>
+    </main>
+    <aside id="progress">Planning moves… <button id="cancel">Cancel</button></aside>
+    <div id="toast" role="status"></div>
+    <dialog id="modal" aria-labelledby="dialogTitle">
+      <div class="dialogHead">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="Close"><i data-i="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 158">
+<defs>
+ <radialGradient id="bell" cx="35%" cy="8%" r="90%"><stop stop-color="#fff4fa"/><stop offset=".33" stop-color="#ffa7ea"/><stop offset=".78" stop-color="#ad68fc"/><stop offset="1" stop-color="#7c4add"/></radialGradient>
+ <linearGradient id="fin" x2="0" y2="1"><stop stop-color="#743cec"/><stop offset=".58" stop-color="#ed9cf6"/><stop offset="1" stop-color="#93f8ff"/></linearGradient>
+ <linearGradient id="trim"><stop stop-color="#95faff"/><stop offset=".46" stop-color="#ffe6ff"/><stop offset="1" stop-color="#f4aafa"/></linearGradient>
+</defs>
+<g transform="rotate(12 94 80)">
+<g fill="none" stroke="url(#fin)" stroke-linecap="round">
+<path stroke-width="7" d="M49 74q-3 32 9 38t-7 27M133 75q13 25 4 34t1 21M93 76q-9 23 2 32t-1 32"/>
+<path stroke-width="12" d="M74 75q12 24-1 37t4 35M113 78q14 16 3 33t6 27"/>
+</g>
+<path d="M35 75Q44 10 94 10q51 0 56 62c15 11-2 28-21 18q-13 20-35 4-21 19-40-1-34 6-19-18Z" fill="url(#bell)" stroke="url(#trim)" stroke-width="4"/>
+<path d="M47 64q4-26 30-40" stroke="#fff6ff" stroke-width="6" stroke-linecap="round" opacity=".78" fill="none"/>
+<path d="M40 79q8-9 17 3 13-12 28 3 21-12 35-3 5-9 25-6" stroke="#eeb5fe" stroke-width="4" stroke-linecap="round" opacity=".6" fill="none"/>
+<g fill="#251755">
+<ellipse cx="83" cy="55" rx="6.5" ry="10.5"/><ellipse cx="123" cy="54" rx="6.5" ry="10.5"/>
+<path d="M95 62q9 4 17-1-7 20-17 1Z"/></g>
+<g fill="white"><circle cx="81" cy="51" r="2.6"/><circle cx="121" cy="50" r="2.6"/><circle cx="86" cy="20" r="4.5"/><circle cx="98" cy="17" r="2"/></g>
+<g fill="#ff88bc"><ellipse cx="71" cy="67" rx="10" ry="5"/><ellipse cx="135" cy="65" rx="8" ry="4"/></g>
+</g>
+<g fill="#93ecff" fill-opacity=".2" stroke="#adfbff" stroke-width="2"><circle cx="167" cy="37" r="8"/><circle cx="159" cy="54" r="3"/><circle cx="15" cy="81" r="5"/><circle cx="24" cy="99" r="2"/></g>
+<path fill="#fff9bf" d="M22 27q0 15-10 16 10 1 10 14 2-13 12-14-10-1-12-16Zm127 85q0 9-8 10 8 1 8 9 1-8 8-9-7-1-8-10Z"/>
+</svg>
