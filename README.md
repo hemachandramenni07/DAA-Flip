@@ -1,108 +1,86 @@
 # Flip Lab
+**DAA case study • Amrita Vishwa Vidyapeetham, Coimbatore • B.Tech CSE**
 
-**Design and Analysis of Algorithms · B.Tech CSE · Amrita Vishwa Vidyapeetham, Coimbatore**
+Can a move that lights more cells get you stuck? Open the default puzzle, choose **Move +1** and read the next gain table. Then **Reset** and click **2**, **4**. The exact solvers explain why those two moves suffice.
 
-Can the move that lights the most squares leave you stuck? Flip Lab lets you play a grid puzzle against five CPU strategies, inspect each decision and compare the number of clicks needed to solve the same board.
+## Run offline on Windows 11
 
-> **Project status**  
-> The team is adding the source files in stages. The run instructions below require the complete project. The examples and test results come from the integrated local build.
+1. Extract the complete ZIP. Open the DAA-Flip folder containing main.py. Use Windows Python 3.11 or newer with Tcl/Tk installed.
+2. Run `py -m tkinter` to check the GUI, then close its test window.
+3. Double-click **Start Flip Lab.bat** or run `py main.py` (also `python main.py`). No pip install, server, network, sign-in or data store is needed to play.
+4. Run `py -m unittest -v` from the same directory. The UI tests briefly open real windows. Leave those test windows alone. See VERIFICATION.md for coverage.
 
-[Team contributions](#team-contributions) · [How to play](#how-to-play) · [Run on Windows](#run-on-windows) · [Algorithms](#algorithms) · [Tests](#tests)
+| Proposed reviewer | Roll number | Scope |
+|---|---|---|
+| Sri Varshini S | CB.SC.U4CSE25057 | Grid, masks, history, generation, half enumeration |
+| M.Yasaswini | CB.SC.U4CSE25031 | Greedy, tie rules, merge sort, ordering tests |
+| M.Hemachandra | CB.SC.U4CSE25032 | Exact tree search, combination, comparison |
+| P.Oviyaa | CB.SC.U4CSE25043 | Tkinter, controller, trace, graph, DP |
 
-## Team contributions
-
-The table lists each member's **assigned responsibilities**. The [commit history](https://github.com/hemachandramenni07/DAA-Flip/commits/main/) records the changes submitted to GitHub.
-
-| Team member | Responsibility | Implementation | Tests and documentation |
-| --- | --- | --- | --- |
-| **Sri Varshini S** | Build the grid and its neighbour graph, generate solvable boards, manage move history and enumerate each half of the search. | `model.py`, `halves.py` | `test_model.py`, `test_large.py`, `MILESTONES.md` |
-| **M.Yasaswini** | Score greedy moves, resolve ties, implement merge sort and find the cheapest matching effect with binary search. | `greedy.py`, `sorting.py` | `test_greedy.py`, `test_sorting.py`, `README.md` maintenance |
-| **M.Hemachandra** | Define solver results and traces, implement backtracking and branch and bound, combine the two search halves and compare solver performance. | `records.py`, `search.py`, `combine.py`, `measure.py` | `test_exact.py`, `measurements.json`, `CONTRIBUTING.md`, `VERIFICATION.md` |
-| **P.Oviyaa** | Build the Tkinter interface, manage turns, display graphs and search playback, integrate the solvers and implement dynamic programming. | `main.py`, `match.py`, `visuals.py`, `strategies.py`, `dynamic.py`, `Start Flip Lab.bat` | `test_dynamic.py`, `test_ui.py`, `make_guide.py`, `Flip_Review_1_Team_Guide.pdf` |
+This is a generated project for team review. Ownership is proposed. See CONTRIBUTING.md for genuine follow-up work and MILESTONES.md for the two separate assessment schemes.
 
 ## How to play
 
-Light every square in as few clicks as possible. **Gold** means light and **navy** means dark. Clicking a square flips it and its immediate neighbours above, below, left and right. Diagonals stay unchanged.
+Light every cell. Each click changes the chosen cell and all existing neighbours directly above, below, left and right. Diagonals stay unchanged. Gold means light (1), navy means dark (0). Hover or use the arrow keys to preview the mint outline. Press Enter or Space on the focused board. Cell numbers run from 1 across the top row and continue left to right.
 
-- **Preview a move.** The small diagram on each tile shows which squares flip together. Hover to see the mint outline, or focus the board and use the arrow keys. Press Enter or Space to play.
-- **Explore.** Try your own moves, undo or redo a click, or request a hint. **Move +1** applies a solver move. **Event +1** previews a search decision without changing your score.
-- **Human vs CPU.** Start on identical, separate boards. You move first. Select **CPU step** after your turn or enable **Play** for automatic replies. The lower completed move count wins. Equal counts tie. If the CPU stalls, finish your board to win.
-- **Choose a puzzle.** Use **Type** for a named example or a random board from 3×3 to 6×6. Share the size and seed to replay a generated puzzle with **Load seed**. **Edit board** accepts rows such as `101/000/101`, where 1 means light.
-- **Inspect the solver.** **Analysis** shows the plan and its cost. **Search tree** shows decisions and pruned branches. **Graphs** shows cell connections and the board change caused by a click.
+- **Explore** allows arbitrary moves. Undo removes a counted move, redo restores it and a new branch clears redo. Hint, Event +1 and Play trace cost zero. Move +1 and Play execute real clicks. An edit or real click triggers a fresh plan, so the remaining route can change. Pause and resume with the same playback control. Speed applies to either timer. Cancel ends pending work or playback. Reset solves again from the original board and zeros scores.
+- **Human vs CPU** is our classroom variation. You go first each round on independent copies. Choose CPU step after your click or enable Play for automatic replies. When one player finishes the other may keep going. A stalled CPU forfeits once you finish. Compare completed move counts, with equal counts a tie. No hint or history buttons in matches. The plan stays visible for instruction. Reset, switching mode or changing the match solver restarts scores. In Explore a solver change preserves your position.
+- **Board controls** offer five named examples, square sizes 3 through 6, a reproducible integer seed and a row editor. New puzzle increments the seed. Load seed recreates it. Generation applies N legal random clicks from the goal and one extra if still solved. Only the resulting state goes to search. Edit board accepts slash-separated rows, including impossible configurations. Use the same size and 1/0 convention when transcribing a Crosses example. Arbitrary custom move shapes are unsupported.
+- **Analysis** shows computation time, plan or improving prefix, statistics and the preview. L and D are light and dark counts. XOR records the last actual board change. The CPU plan refers to the start of the match. A solved plan still needs to be played. Stuck means local failure. Exhausted without solution is an exact impossibility result. Cancelled drops pending work. Proven optimal means a solution and a minimum proof.
+- **Search tree** shows up to 600 chronological events plus the retained solution nodes. Scroll both ways. Read p as parent ID (0 for root), d as decision depth, lb as lower bound and inf as no incumbent. Markers >, * and ! show the preview path, retained solution and rejected nodes. Search events are separate from scored moves. **Graphs** shows the human cell graph and a reversible edge from the current state for the highlighted cell. On larger grids the two states occupy separate lines.
 
-### Try the Greedy trap
+## Mapping and derivation
 
-Open **Explore → Greedy trap**, select **R1 Greedy** and press **Move +1**. Cell 1 raises the light count from five to six. Greedy then stalls because no single click improves that count.
+Input is a square binary grid and a method. N = side squared. At most 36 bits fit in a small integer. Bit 0 is the top left. Printed grids read least significant bit first. Internally index i starts at 0. Output is a legal click list, status, statistics and trace. Each press costs one. Feasibility asks for any solution. Optimality asks for the fewest presses.
 
-Press **Reset**, then click **2** and **4**. The first move keeps the light count at five but puts all four remaining dark squares within reach of the second move.
+The cell graph stores orthogonal adjacency lists. Mask m_i adds the vertex itself. On 3 x 3, corner 1 toggles {1,2,4}, edge 2 toggles {1,2,3,5} and centre 5 toggles {2,4,5,6,8}. The state graph has at most 2^N binary boards. Generate its neighbours on demand by s' = s XOR m_i. Each edge is reversible. Reachable differences form the span of the masks, which can be smaller than the entire space. For example the independent 4 x 4 BFS reaches 4096 states from the goal.
 
-```text
-Cell numbers     Start          Click 2        Click 4
-  1 2 3          1 0 0          0 1 1          1 1 1
-  4 5 6          0 1 1    →     0 0 1    →     1 1 1
-  7 8 9          0 1 1          0 1 1          1 1 1
-```
+Over GF(2), A has column i equal to mask m_i. The binary vector x indicates press parity. With start s and all-ones goal g, A x = s XOR g. Minimize the number of ones in x. Identical presses cancel and XOR commutes. Every shortest route thus uses each cell at most once, in any order. In the decision tree, (next index, state, cost) has skip and press children. Skip changes only the index and is not a state-graph move.
 
-## Run on Windows
+On the trap, s = 100/011/011 and g = 111/111/111. The target 011/100/100 equals 111/010/000 XOR 100/110/100, the columns for 2 and 4. Thus x = 010/100/000. Pressing 2 gives 011/001/011, then 4 reaches g. No single mask equals the target.
 
-Use Python 3.11 or newer with Tcl/Tk. The game uses the Python standard library and runs offline. Open a terminal in the folder containing `main.py`.
+## Algorithm guarantees and costs
 
-```powershell
-py -m tkinter
-```
+Use constant-cost integer masks for these sizes. For unbounded N, account for the machine words per integer in XOR, bit count, storage and comparison. Grid construction costs O(N) time and words because degree is at most four. Each Board stores O(H) history entries for H clicks. Results take O(N) for moves and the retained path, plus the trace. Worker timing includes search, trace creation and solution replay. It excludes UI rendering, queue wait and playback.
 
-Close the Tk test window, then launch the game.
+| Method | Core time bound | Auxiliary space before trace |
+|---|---|---|
+| R1 Greedy | O(N²) | O(N) |
+| R1 Backtracking, Branch and Bound | O(2^N + N²) | O(N) |
+| R2 Divide and Conquer | O(N 2^ceil(N/2)) | O(2^ceil(N/2) + N) |
+| R3 Dynamic Programming | O(N + sum of previous layer sizes), expected | O(N + peak layer size) |
 
-```powershell
-py main.py
-```
+**Greedy** computes lit(after) minus lit(before) for N candidates and takes the first maximum only if positive. Every accepted step increases lit count by at least one, so at most N steps and one stall scan. It can miss a solution. There is no fallback.
 
-You can also double-click **Start Flip Lab.bat**. If Windows cannot find `py`, try `python`. If the Tk check fails, enable Tcl/Tk in the Python installer. The optional PDF generator requires ReportLab.
+**Tree policies** precompute suffix unions in O(N). If any remaining dark bit is outside the union, reject. Otherwise recurse skip first and press second, restoring the move stack on return. Every subset has a path. A goal prefix needs no further presses. Backtracking stops there. Branch and Bound retains the cheapest verified path and cuts when used + ceil(dark/5) >= incumbent. One press can fix at most five dark cells. The cut cannot hide a strict improvement. At most 2^(N+1)-1 nodes obey T(n) <= 2T(n-1) + O(1) apart from solution copying. At most N+1 strict improvements cost O(N) each. Depth, masks, stacks and replay are linear. Pruning preserves an exponential general upper bound. The exhaustive minimum benchmark deliberately checks every leaf and is limited in measurements to 3 and 4.
 
-## Algorithms
+**Divide and Conquer** splits click choices into a=floor(N/2) and b=N-a. Enumerate both halves recursively with include/exclude XOR. Even a cell across the split can change. Every solution partitions into effects L,R where R = s XOR g XOR L. Hand-written merge sort orders the right table by (effect,cost). Lower-bound binary search returns its cheapest match. Retain the cheapest combined witness. For example input costs 4 and 1 with equal effect 3 must return 1 (test_sorting.py). Sorting B <= 2^b rows uses T(B)=2T(B/2)+O(B), O(B) peak temporary space. Stream up to 2^a left rows, each with O(log(B+1)) lookup plus constant overhead. Both recursions together visit O(2^b) nodes. Decode press bits in O(N). On 5 and 6 we traverse inward from opposite ends and drop a half prefix only if a mismatched cell is untouched by all remaining and opposite masks.
 
-The **cell graph** connects squares that share an edge. The **state graph** has a vertex for each board configuration. Each click follows one reversible edge with cost one.
+**DP** stores (minimum cost, press bits) for each reachable XOR effect d. D_0(0)=0 and other entries start infinite. With one-based masks, D_i(d)=min(D_(i-1)(d),1+D_(i-1)(d XOR m_i)). Each subset either skips or presses the new cell. More expensive prefixes with equal effect have identical future options and can be discarded. Two rolling dictionaries save all earlier layers' storage. For R_i retained effects, two expected constant-time updates per previous entry give O(N 2^N) as a loose bound, O(2^N + N) peak space. Decode the target witness in O(N). On 5 and 6 we discard effects whose outstanding target bits fall outside the remaining union. This cannot discard a solution. Entries counts insertions across layers including the initial zero, while peak counts a single layer.
 
-For a board of `N` squares, the game stores the state as an integer. Each square has a mask containing itself and its neighbours. A move computes `next = state XOR mask[cell]`. Clicking twice cancels the change, and the order of clicks does not affect the final board. A shortest solution therefore needs each square at most once.
+**Instrumentation** keeps K <= 600 events plus O(N) path records. Tree events use O(K) words for fixed-size fields plus messages. Formatting indices adds digits. Greedy can store N gains per event, O(KN) displayed values. Divide and Conquer includes O(N) formatting per lookup in its bound. Rendering a tree adds O((K+N)N) characters for boards and indentation. The exhaustive routine is for small-board testing only.
 
-| Review | CPU strategy | Decision rule | Guarantee |
-| --- | --- | --- | --- |
-| 1 | Greedy | Choose the largest positive gain in lit squares. Break ties by lowest cell number. | Can stall on a solvable board. |
-| 1 and 3 | Backtracking | Explore skip and press branches. Reject a branch if a dark square can no longer change. | Finds the first solution or proves none exists. |
-| 1 | Branch and Bound | Prune when clicks used plus `ceil(dark / 5)` cannot beat the best solution found. | Finds a minimum or proves impossibility. |
-| 2 | Divide and Conquer | Split the choices, merge-sort one half by effect and cost, then binary-search for complementary effects. | Finds a minimum or proves impossibility. |
-| 3 | Dynamic Programming | Keep the cheapest way to produce each flip effect using two rolling tables. | Finds a minimum or proves impossibility. |
+## Recorded examples
 
-### Cost comparison
+| Fixture | Observed outcome |
+|---|---|
+| 111/111/111 | All methods need zero moves |
+| 101/000/101 | Cell 5 solves |
+| 100/011/011 | Greedy takes 1 to 010/111/011 and stalls. First solution takes 31 nodes. Bound takes 33 vs 1023 full nodes, optimum 2 then 4 |
+| 0011/0111/0111/0011 | First solution uses 8 clicks. Bound proves 1 and 13 in 147 nodes vs 131071 full nodes |
+| 0111/1111/1111/1111 | Exact methods prove unreachable. Greedy stalls immediately |
+| 6 x 6, seed 42 | Greedy stalls after 4. All three minimizers return 18. DP peaks at 64 effects |
 
-For the supported boards, masks fit in 36 bits. The bounds below exclude the displayed trace. Let `B = 2^ceil(N/2)` and let `Rᵢ` count distinct effects retained after processing `i` squares.
+Run `py measure.py` to replace measurements.json with five-run medians. Machine-specific timings vary. The same board, search policy and node definition matter more than tiny timing differences.
 
-| Method | Time | Auxiliary space |
-| --- | --- | --- |
-| Greedy | O(N²) | O(N) |
-| Backtracking and Branch and Bound | O(2<sup>N</sup> + N²) worst case | O(N) |
-| Divide and Conquer | O(N × B) | O(B + N) |
-| Dynamic Programming | O(N + Σ Rᵢ) expected with dictionary lookups | O(N + max Rᵢ) |
+## Files and troubleshooting
 
-## Tests
+- model.py owns geometry and history. match.py owns turns. main.py and visuals.py own Tk and Canvas. strategies.py connects the five choices to records.py.
+- greedy.py and search.py implement Review 1. halves.py, sorting.py and combine.py implement Review 2. dynamic.py implements Review 3. test_*.py includes independent oracles.
+- The team guide can be rebuilt from this folder using `py -m pip install reportlab` then `py make_guide.py` with the same interpreter. Only this optional document build uses ReportLab.
+- If py is missing, try python. For a missing _tkinter module, modify the Python installation to include Tcl/Tk. Extract all files together before launching. Maximize at high display scaling. Scroll the tree horizontally for deep paths. A projection area of at least 1000 by 645 logical pixels plus window chrome is recommended.
+- The tree preview can be truncated. Counts still cover the full run. Scores are local and disappear when the app closes. The reference game has other shapes and controls that are outside this adaptation.
 
-Run the suite from the complete project folder. The interface tests briefly open real Tk windows.
+## References
 
-```powershell
-py -m unittest -v
-```
-
-The integrated Windows build passed **18 tests** on Python 3.12 and 3.15. Checks include all 512 starting states on 3×3, selected larger boards, move replay, turn order and the random size controls.
-
-| Example | Result to check |
-| --- | --- |
-| Centre click | Clicking cell 5 solves the board in one move. |
-| Many solutions | Backtracking finds an eight-click route. Branch and Bound proves that two clicks, 1 and 13, suffice. |
-| Unreachable | The exact solvers establish that no solution exists. |
-| 6×6 with seed 42 | Greedy stalls after four moves. All three minimum-cost solvers return 18 moves. |
-
-Run `py measure.py` to regenerate `measurements.json` with five-run medians. Timings depend on the machine. Compare move counts and search statistics on the same board.
-
-## Reference
-
-The puzzle uses the cross-shaped move from [Simon Tatham's Flip](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/flip.html). Flip Lab adds a two-player race, five CPU strategies and interactive views of the algorithms.
+[Simon Tatham's Flip rules](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/flip.html) and [playable reference](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/flip.html) informed the Crosses mechanic. [TechLearnr4S / SLITHERLINK](https://github.com/TechLearnr4S/SLITHERLINK) inspired separation of model, CPU demonstrations and documentation. Flip Lab uses original code, teaching diagrams and a two-player adaptation. No external source or art is bundled.
